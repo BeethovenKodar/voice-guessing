@@ -59,6 +59,7 @@ def download_audio(url: str, clip_number: int) -> Path:
             "-m",
             "yt_dlp",
             "--no-playlist",
+            "-q",
             "-f",
             "bestaudio/best",
             "-o",
@@ -92,6 +93,9 @@ def extract_clip(
     run_command(
         [
             FFMPEG,
+            "-hide_banner",
+            "-loglevel",
+            "error",
             "-y",
             "-i",
             str(source),
@@ -167,8 +171,8 @@ def create_quiz(clips: list[tuple[str, Path]]) -> None:
     SILENT_BREAK = AudioSegment.silent(duration=JINGLE_SILENT_PADDING_MS)
 
     # Intro
-    # quiz += JINGLE_AUDIO
-    # quiz += SILENT_BREAK
+    quiz += JINGLE_AUDIO
+    quiz += SILENT_BREAK
 
     for index, (name, clip_path) in enumerate(clips, start=1):
         print(f"Adding clip {index}: {name}")
@@ -179,11 +183,10 @@ def create_quiz(clips: list[tuple[str, Path]]) -> None:
         # Record answer
         answer_key.append(f"{index}. {name}")
 
-        # Pause, then run jingle to prepare listeners for next
-        quiz += SILENT_BREAK
-        quiz += JINGLE_AUDIO
-
         if index < len(clips):
+            # Pause, then run jingle to prepare listeners for next
+            quiz += SILENT_BREAK
+            quiz += JINGLE_AUDIO
             quiz += SILENT_BREAK
 
     quiz.export(
