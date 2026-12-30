@@ -27,6 +27,8 @@ OUTPUT_DIR = Path("output")
 CLIPS_DIR = OUTPUT_DIR / "clips"
 JINGLE_FILE = Path("JINGLE.mp3")
 DOWNLOADS_DIR = OUTPUT_DIR / "downloads"
+OUTPUT_QUIZ_MP3 = OUTPUT_DIR / "new-years-voice-guessing.mp3"
+OUTPUT_QUIZ_ANSWERS = OUTPUT_DIR / "new-years-voice-guessing-answers.txt"
 
 JINGLE_SILENT_PADDING_MS = 1000
 AUDIO_BITRATE = "192k"
@@ -190,12 +192,12 @@ def create_quiz(clips: list[tuple[str, Path]]) -> None:
             quiz += SILENT_BREAK
 
     quiz.export(
-        OUTPUT_DIR / "new-years-voice-guessing.mp3",
+        OUTPUT_QUIZ_MP3,
         format="mp3",
         bitrate=AUDIO_BITRATE,
     )
 
-    (OUTPUT_DIR / "answer-key.txt").write_text(
+    OUTPUT_QUIZ_ANSWERS.write_text(
         "\n".join(answer_key),
         encoding="utf-8",
     )
@@ -223,8 +225,8 @@ def main() -> None:
     create_quiz(clips)
 
     print("\nQuiz successfully created!")
-    print(f"Audio: {OUTPUT_DIR / 'new-years-quiz.mp3'}")
-    print(f"Answer key: {OUTPUT_DIR / 'answer-key.txt'}")
+    print(f"Audio file: {OUTPUT_QUIZ_MP3}")
+    print(f"Answers located in: {OUTPUT_QUIZ_ANSWERS}")
 
 
 if __name__ == "__main__":
