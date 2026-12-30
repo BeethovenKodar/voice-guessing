@@ -25,7 +25,7 @@ pydub.utils.get_prober_name = lambda: FFPROBE
 INPUT_FILE = Path("input.csv")
 OUTPUT_DIR = Path("output")
 CLIPS_DIR = OUTPUT_DIR / "clips"
-JINGLE_FILE = Path("JINGLE.mp3")
+JINGLE_FILE = Path("JINGLE.wav")
 DOWNLOADS_DIR = OUTPUT_DIR / "downloads"
 OUTPUT_QUIZ_MP3 = OUTPUT_DIR / "new-years-voice-guessing.mp3"
 OUTPUT_QUIZ_ANSWERS = OUTPUT_DIR / "new-years-voice-guessing-answers.txt"
@@ -170,11 +170,9 @@ def create_quiz(clips: list[tuple[str, Path]]) -> None:
     quiz = AudioSegment.empty()
     answer_key = []
     JINGLE_AUDIO = normalize(AudioSegment.from_file(JINGLE_FILE))
-    SILENT_BREAK = AudioSegment.silent(duration=JINGLE_SILENT_PADDING_MS)
 
     # Intro
     quiz += JINGLE_AUDIO
-    quiz += SILENT_BREAK
 
     for index, (name, clip_path) in enumerate(clips, start=1):
         print(f"Adding clip {index}: {name}")
@@ -186,10 +184,8 @@ def create_quiz(clips: list[tuple[str, Path]]) -> None:
         answer_key.append(f"{index}. {name}")
 
         if index < len(clips):
-            # Pause, then run jingle to prepare listeners for next
-            quiz += SILENT_BREAK
+            # Play jingle to prepare listeners for next
             quiz += JINGLE_AUDIO
-            quiz += SILENT_BREAK
 
     quiz.export(
         OUTPUT_QUIZ_MP3,
